@@ -3,6 +3,8 @@ import "remixicon/fonts/remixicon.css";
 import "./globals.css";
 import Header from "@/components/Header";
 
+import ReduxProvider from "@/redux/ReduxProvider";
+
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata = {
@@ -13,12 +15,13 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col ">
-        <div className=" h-[8vh]">
-          <Header />
-        </div>
-
-        <main className={inter.className}>{children}</main>
+      <body className="min-h-screen flex flex-col">
+        <ReduxProvider>
+          <div className="h-[8vh]">
+            <Header />
+          </div>
+          <main className={inter.className}>{children}</main>
+        </ReduxProvider>
       </body>
     </html>
   );

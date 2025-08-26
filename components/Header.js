@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation"; // ⬅️ import usePathname
 import React, { useState, useEffect, useRef } from "react";
 import { GrApps } from "react-icons/gr";
 import "./Header.css";
@@ -12,10 +12,14 @@ const Header = () => {
   const navRef = useRef(null);
   const buttonRef = useRef(null);
   const dropdownRef = useRef(null);
-  const router = useRouter();
-  const { pathname } = router;
 
-  const navItems = [{ href: "/signUp", label: "Log in" }];
+  const router = useRouter();
+  const pathname = usePathname();
+
+  const navItems = [
+    { href: "/signIn", label: "Login " },
+    { href: "/signUp", label: "Register" },
+  ];
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -52,7 +56,12 @@ const Header = () => {
 
   return (
     <header className="w-full h-[8vh] flex justify-between items-center px-4 shadow-md bg-white fixed top-0 z-50">
-      <Link href="/" className="text-2xl font-bold text-blue-600">
+      <Link
+        href="/"
+        className="font-bold text-blue-500 
+                 text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl 
+                 hover:text-blue-700 transition-colors duration-200"
+      >
         This best Company
       </Link>
 
@@ -111,7 +120,7 @@ const Header = () => {
               className={`transition duration-300 ease-in-out no-underline
     ${pathname === item.href ? "text-blue-600 font-semibold" : "text-gray-700"}
     ${
-      item.label === "Log in"
+      item.label.trim() === "Login" || item.label.trim() === "Signup"
         ? "bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-700 hover:to-blue-600 text-white px-3 py-1 rounded-full shadow-md hover:shadow-lg font-semibold"
         : ""
     }

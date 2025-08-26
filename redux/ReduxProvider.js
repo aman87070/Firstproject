@@ -1,0 +1,8 @@
+"use client"; // VERY IMPORTANT - must be first line
+
+import { Provider } from "react-redux";
+import { store } from "@/app/store";
+
+export default function ReduxProvider({ children }) {
+  return <Provider store={store}>{children}</Provider>;
+}
